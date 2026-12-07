@@ -4,16 +4,18 @@ Arduino Cloud Thing: `PetFeeder_V1`.
 
 ![Cloud variable overview](../media/cloud-variables.webp)
 
-| Display name | Identifier used or expected in sketch | Function | Inferred type |
-| --- | --- | --- | --- |
-| Food_level | `food_level` | Estimated food level | Integer |
-| Last_Fed | `last_Fed` | Latest command timestamp | String |
-| feed_schedule | `feed_schedule` | Scheduled feeding window | Schedule |
-| manual_feed | `manual_feed` | Manual feeding command | Boolean |
-| message_log | `message_log` (not referenced directly) | Unused in supplied firmware | String |
-| status_light | `status_light` | Activity indicator | Boolean |
+All six variables in the [Cloud configuration header](../firmware/AutoPet/thingProperties.h) use the `ON_CHANGE` update policy.
 
-The sketch depends on the generated `thingProperties.h`. To build it, use the header from the original Thing and keep network credentials local. The exact variable declarations, permissions and update policies must be checked against that header.
+| Variable | Type | Cloud access | Role in the sketch |
+| --- | --- | --- | --- |
+| `food_level` | `int` | Read | Estimated hopper level |
+| `last_Fed` | `String` | Read | Time of the most recent feeding command |
+| `feed_schedule` | `CloudSchedule` | Read/write | The loop checks whether the schedule is active. The registered change callback is empty. |
+| `manual_feed` | `bool` | Read/write | A true value triggers the manual feeding callback. |
+| `status_light` | `bool` | Read | Feeding routine activity |
+| `message_log` | `String` | Read | Registered with no callback. The sketch never writes a message. |
+
+The header configures Wi-Fi provisioning with BLE and serial agents and a key-value store. It contains no network or device credentials.
 
 ## Reading the original dashboard
 

@@ -7,7 +7,7 @@
 | Dashboard level changed with the hopper condition | Qualitative response of the sensor-to-cloud path |
 | Food jammed at the wheel-to-wall clearance and the motor could stall | Mechanical delivery could fail despite a complete command |
 
-The team did not weigh portions. There is no measured mass per pulse, sensor accuracy figure, success rate or timing trace for this prototype. A board build requires the original Arduino Cloud configuration header. This repository version has not been independently compiled or run on the prototype.
+The team did not weigh portions. There is no measured mass per pulse, sensor accuracy figure, success rate or timing trace for this prototype. This repository version has not been independently compiled or run on the prototype.
 
 ## Improvements for a subsequent design
 
