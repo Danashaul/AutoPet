@@ -7,7 +7,17 @@
 | Dashboard level changed with the hopper condition | Qualitative response of the sensor-to-cloud path |
 | Food jammed at the wheel-to-wall clearance and the motor could stall | Mechanical delivery could fail despite a complete command |
 
-The team did not weigh portions. There is no measured mass per pulse, sensor accuracy figure, success rate or timing trace for this prototype. This repository version has not been independently compiled or run on the prototype.
+The team did not weigh portions. There is no measured mass per pulse, sensor accuracy figure, success rate or timing trace for this prototype.
+
+## Board build
+
+The repository sketch and original Cloud property declarations compiled successfully for the UNO R4 WiFi with Arduino CLI 1.6.0, board core `arduino:renesas_uno@1.6.0`, ArduinoIoTCloud 2.10.0 and Adafruit_VL53L0X 1.2.5.
+
+```sh
+arduino-cli compile --fqbn arduino:renesas_uno:unor4wifi firmware/AutoPet
+```
+
+The build used 188,968 bytes of program storage and 18,304 bytes of RAM for global variables. This was an offline build check. Upload, cloud connectivity and physical operation were outside its scope.
 
 ## Improvements for a subsequent design
 
