@@ -1,6 +1,6 @@
 # Control firmware
 
-The [repository sketch](../firmware/AutoPet/AutoPet.ino) sends 200 pulses per command. The course-report appendix (p. 12) contains a 400-pulse version. The calculations below apply to the repository version.
+The [repository sketch](../firmware/AutoPet/AutoPet.ino) matches the control logic in the supplied Arduino Cloud sketch, `PetFeeder_V1_jan04a.ino`. Both send 200 STEP pulses per feeding command. The course-report appendix (p. 12) lists 400 pulses. Timing figures below describe the 200-pulse sketch.
 
 ## Control flow
 
