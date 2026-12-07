@@ -4,8 +4,6 @@ AutoPet is a two-person electrical engineering project at Tel Aviv University. A
 
 <img src="media/prototype-front.webp" alt="Assembled feeder with hopper, rotating dispenser and collection bowl" width="340">
 
-**My contribution.** I selected components, built the circuit, developed the control firmware with AI assistance, configured the cloud interface, and integrated the mechanical and electrical assemblies. My teammate contributed to the dispenser redesign and functional testing. — Dana Shaul
-
 ## How a feeding command works
 
 1. A dashboard command or active schedule window triggers a feeding routine. A flag limits scheduled activation to once per continuously observed window.
