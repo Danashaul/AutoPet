@@ -7,6 +7,12 @@ AutoPet is a two-person electrical engineering project at Tel Aviv University. A
 | <img src="media/prototype-front.webp" width="280" alt="Assembled feeder with a hopper and collection bowl"> | <img src="media/cloud-dashboard.webp" width="280" alt="Arduino Cloud dashboard with manual feed, schedule and level gauge"> |
 | A stepper motor turns the paddle wheel. | The dashboard sends feed commands and displays the hopper level. |
 
+## Prototype demonstration
+
+<img src="media/manual-feed.webp" width="320" alt="A user taps the manual feed control on the tablet beside the assembled dispenser.">
+
+The tablet and feeder are visible throughout this seven-second manual feed demonstration. [Rear view of the electronics](media/prototype-back.webp) · [Functional tests](docs/validation.md)
+
 ## How a feeding command works
 
 1. A dashboard command or active schedule window triggers a feeding routine. A flag limits scheduled activation to once per continuously observed window.
@@ -22,12 +28,6 @@ See the [hardware interfaces](hardware/components.md) for pin assignments, motor
 ## Design under constraints
 
 We explored adapting a printable Archimedes screw to the stepper motor. When wartime disruption shortened the build schedule, we motorized a manual cereal dispenser and made a printed shaft adapter for its paddle wheel. Reusing the mechanism let us test the electronics and firmware on a physical prototype. Under load, the housing could flex and food could jam between the wheel and the wall, stalling the motor.
-
-## Prototype demonstration
-
-<img src="media/prototype-back.webp" alt="Rear of the physical prototype showing the controller, driver wiring and breadboard" width="300">
-
-Rear view of the controller and breadboard. During testing, the team operated the feeder both manually and on a schedule and observed the level indicator respond to changes in the hopper. [Functional tests and their limits](docs/validation.md)
 
 ## Engineering details
 
