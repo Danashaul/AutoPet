@@ -22,3 +22,9 @@ The original purchase list also includes a 2N2222 transistor, 1 kΩ resistors, a
 | D3 | STEP |
 
 The sensor uses the library's I2C interface. Actual wiring, driver current-limit setting, power rails, common ground, driver microstep settings and protection components should be confirmed before publishing a wiring diagram or reproducing the circuit. This document is not a wiring guide.
+
+## Conceptual electrical interfaces
+
+![Controller signals, sensor interface and motor supply](interfaces.svg)
+
+D2 and D3 are taken directly from the sketch. The UNO and sensor communicate on SDA/SCL. The course report describes a 12 V motor supply with a 100 µF capacitor across its rails. The capacitor provides local charge storage at the driver. The logic-supply wiring, ground routing, winding pin order, driver configuration pins and additional protection remain undocumented. This diagram describes interfaces and cannot serve as an assembly drawing.

@@ -1,21 +1,25 @@
-# Firmware behavior
+# Control firmware
 
-The supplied final sketch is retained with English comments and formatting adjustments only; executable logic has not been intentionally changed. The sketch requires the original Arduino Cloud generated `thingProperties.h`, Arduino Cloud dependencies, and the Adafruit VL53L0X library. The header is intentionally absent pending retrieval and sanitization. No independent compilation or hardware testing has been performed.
+[Source sketch](../firmware/AutoPet/AutoPet.ino). The documented repository version sends 200 pulses per command. The course-report appendix (p. 12) contains a 400-pulse version. The calculations below apply to the repository version.
 
-## Motor control
+## Control flow
 
-`performFeeding()` sets DIR HIGH, issues 200 STEP pulses and toggles the cloud activity indicator. Each pulse is nominally 5 ms HIGH and 5 ms LOW, giving about 100 Hz and two seconds of pulse generation (plus overhead). Mass per command is not calibrated. Multiple separately completed commands increase the requested number of pulses in increments of 200; food delivery may vary with jams and other mechanical effects.
+![Software control flow](control.svg)
 
-## Scheduling and sensing
+Setup configures the output pins, starts the cloud connection and initializes the distance sensor. A sensor initialization failure disables range updates. During normal operation the loop services Arduino Cloud. A true manual command runs the feeding routine and resets the command. Scheduled feeding uses a separate RAM flag: after the first feed returns, the flag stays set until the loop observes the schedule inactive. A restart clears the flag and could trigger another feed during the same window.
 
-The boolean `feedOnlyOnce` prevents repeated scheduled commands during a continuously observed active window. It is volatile; restarting during that window may cause another feed. Manual commands are separate and reset `manual_feed` after operation.
+## Motor timing
 
-The VL53L0X is initialized once at startup. If initialization fails, sensing is disabled while other logic can continue. The code rejects range status 4 and maps other readings to a clamped linear percentage. It does not implement averaging, retry initialization, stale-data indication or comprehensive status validation. The food-level percentage is an estimate of height.
+![Nominal STEP and DIR timing](step-timing.svg)
 
-## Known software limitations
+The routine timestamps the command, sets the activity flag, services the cloud, sets DIR high and generates 200 STEP pulses. Each high and low interval requests a 5 ms delay. The nominal period is 10 ms, frequency is 1/0.010 s = 100 Hz, and duty cycle is 5/10 = 50%. The delay budget is 200 × 10 ms = 2 s. GPIO calls and loop overhead add time. These are code-derived values; no oscilloscope trace was recorded. The routine clears the activity flag after the pulse train and services the cloud again.
 
-- Motor pulses are generated in a blocking loop.
-- The latest feeding timestamp is set before motor motion, not after verified delivery.
-- Cloud synchronization is called during feeding; reentrancy and coincident triggers have not been validated.
-- No full event log, jam feedback or persistence across restart is implemented.
-- The timestamp conversion assumes valid cloud time.
+Pulses represent requested increments. Actual angle depends on motor step angle, driver microstep configuration and whether the rotor follows under load. A stalled motor can receive the full command while dispensing little or no food.
+
+## Hopper-level estimation
+
+![Hopper sensor orientation and level endpoints](sensor.svg)
+
+The top-mounted time-of-flight sensor estimates distance using the round trip of emitted light. After more than 3 s since the previous update, the loop can take a reading. The sketch skips range status 4. For accepted readings it uses Arduino integer mapping, then constrains the output to [0, 100]. The underlying linear relation is 100 × (200 − distance_mm) / 150. At 125 mm the indication is 50%. Distance is a local measure of surface height; the shape of the pile affects the reading. The sketch uses one sample per update.
+
+The motor loop blocks scheduled checks and sensor polling during pulse generation. Timestamp conversion assumes valid cloud time. Cloud calls inside the feeding routine and coincident triggers have not been independently tested.
