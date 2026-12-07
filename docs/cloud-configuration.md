@@ -1,6 +1,6 @@
 # Arduino Cloud configuration
 
-Original Thing: `PetFeeder_V1`.
+Arduino Cloud Thing: `PetFeeder_V1`.
 
 ![Cloud variable overview](../media/cloud-variables.webp)
 
@@ -13,15 +13,13 @@ Original Thing: `PetFeeder_V1`.
 | message_log | `message_log` (not referenced directly) | Unused in supplied firmware | String |
 | status_light | `status_light` | Activity indicator | Boolean |
 
-Exact declarations, update policies and access permissions are not verified without the generated `thingProperties.h`. The original dashboard and variable list are shown as documentation; no cloud credentials are included.
-
-To reproduce the project, use an Arduino Cloud Thing with the matching generated identifiers and callbacks, associate an UNO R4 WiFi board, and use locally managed Wi-Fi credentials. Obtain the Cloud-generated header and check the exact variable definitions before compiling. Do not commit credentials or private connection identifiers.
+The sketch depends on the generated `thingProperties.h`. To build it, use the header from the original Thing and keep network credentials local. The exact variable declarations, permissions and update policies must be checked against that header.
 
 ## Reading the original dashboard
 
 ![Original Hebrew dashboard](../media/cloud-dashboard.webp)
 
-| Position | English reading |
+| Position | Dashboard function |
 | --- | --- |
 | Upper left | Manual feed control |
 | Upper right | Activity indicator set by the feeding routine |

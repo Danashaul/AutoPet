@@ -1,12 +1,12 @@
 # Control firmware
 
-[Source sketch](../firmware/AutoPet/AutoPet.ino). The documented repository version sends 200 pulses per command. The course-report appendix (p. 12) contains a 400-pulse version. The calculations below apply to the repository version.
+The [repository sketch](../firmware/AutoPet/AutoPet.ino) sends 200 pulses per command. The course-report appendix (p. 12) contains a 400-pulse version. The calculations below apply to the repository version.
 
 ## Control flow
 
 ![Software control flow](control.svg)
 
-Setup configures the output pins, starts the cloud connection and initializes the distance sensor. A sensor initialization failure disables range updates. During normal operation the loop services Arduino Cloud. A true manual command runs the feeding routine and resets the command. Scheduled feeding uses a separate RAM flag: after the first feed returns, the flag stays set until the loop observes the schedule inactive. A restart clears the flag and could trigger another feed during the same window.
+Setup configures the output pins, starts the cloud connection and initializes the distance sensor. A sensor initialization failure disables range updates. During normal operation the loop services Arduino Cloud. When the dashboard sets the manual feed command, its callback runs the feeding routine and then clears the command. Scheduled feeding uses a separate RAM flag: after the first feed returns, the flag stays set until the loop observes the schedule inactive. A restart clears the flag and could trigger another feed during the same window.
 
 ## Motor timing
 
