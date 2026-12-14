@@ -1,0 +1,7 @@
+arduino_secrets.h
+**/arduino_secrets.h
+.env
+.env.*
+.DS_Store
+# Keep the original cloud-generated header local until sanitized.
+thingProperties.h
